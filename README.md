@@ -34,6 +34,29 @@ A minimal, private cycle and mood tracker. Next.js 15 + Supabase.
 Push to GitHub, then import the repo in Vercel and add the two env vars from
 `.env.local` in the Vercel project settings. No other config needed.
 
+## Android APK
+
+The Android app is a thin Capacitor wrapper that loads your live Vercel URL —
+same code, same Supabase auth, no native sign-in bridging to go wrong.
+
+1. Deploy the site to Vercel first (see above), then edit `capacitor.config.ts`
+   and replace the placeholder `url` with your real Vercel URL.
+2. Install Capacitor and generate the Android project (requires Android
+   Studio / the Android SDK locally — not something I can run in this sandbox):
+
+   ```bash
+   npm install
+   npx cap add android
+   npx cap sync
+   npx cap open android
+   ```
+3. In Android Studio: Build → Generate Signed Bundle / APK.
+
+No web code changes are needed to ship an update — since the app just loads
+your Vercel URL, pushing to `main` (which redeploys on Vercel) updates the
+app immediately, no new APK build required unless you change the native
+config itself.
+
 ## Notes
 
 - All data access is scoped by Supabase row-level security — one user can
